@@ -54,9 +54,12 @@ const HomeScreen = () => {
    * Maneja la selección de una fecha en el calendario
    * @param {Date} date - Fecha seleccionada
    */
-  const handleDateSelect = (date) => {
-    setSelectedDate(date);
-  };
+  // En HomeScreen.jsx
+const handleDateSelect = (day) => {
+  const [year, month, dayNumber] = day.dateString.split('-');
+  const localDate = new Date(year, month - 1, dayNumber);
+  setSelectedDate(localDate);
+};
 
   /**
    * Abre el formulario para crear un nuevo evento
