@@ -1,87 +1,111 @@
-Calendario en React Native con Expo
+# 📅 Calendario de Eventos en React Native (Expo)
 
-link a la presentacion de canva: https://www.canva.com/design/DAGza_S7Ppk/XLzqccueflc0ckKNQX6akg/edit?ui=eyJBIjp7fX0
+Este proyecto es una **aplicación móvil de calendario** hecha con React Native y Expo, pensada para agregar, editar y eliminar eventos fácilmente. Es ideal para quienes quieren aprender a integrar un calendario visual, personalizado y funcional en una app móvil.
 
-Este proyecto usa un calendario pensado para apps móviles hecho con React Native y Expo. A continuación tienes una explicación sencilla de todo lo importante, para que cualquiera pueda entenderlo y replicarlo.
+## 🚀 ¿Qué hace esta app?
 
-1) ¿Qué versión de React Native soporta esto?
-- Funciona correctamente con React Native 0.81.x (la versión que trae Expo SDK 54).
-- En general, `react-native-calendars` ha sido compatible desde versiones más antiguas (≈0.64 en adelante).
-- Si trabajas con Expo (recomendado para empezar), basta con usar un SDK reciente (52 o superior) y no tendrás que hacer configuración nativa manual.
+- **Muestra un calendario mensual** usando la librería `react-native-calendars`, donde puedes seleccionar días y ver cuáles tienen eventos.
+- **Permite agregar, editar y borrar eventos**, clasificándolos por tipo (General, Importante, Trabajo, Personal).
+- **Guarda los eventos localmente** (no requiere conexión ni permisos especiales).
+- **Interfaz amigable** con colores, leyenda de tipos y experiencia consistente en Android, iOS y Web.
 
-2) ¿Qué librería necesito y por qué esa?
-- Usamos `react-native-calendars`.
-  - Es una librería nativa para React Native (móvil), muy popular y mantenida.
-  - Permite marcar días con puntos, seleccionar fechas, navegar por meses con gestos y personalizar colores.
-- ¿Por qué no `react-calendar`?
-  - `react-calendar` está diseñada para React web (navegador). En móviles nativos con React Native no se comporta igual ni aprovecha las APIs nativas, por eso aquí no la usamos.
-- Otras opciones comunes y cuándo usarlas:
-  - `@react-native-community/datetimepicker`: ideal para seleccionar una sola fecha/hora con el picker del sistema; no muestra un calendario mensual completo.
-  - `react-native-big-calendar` o similares: útiles si necesitas vistas de semana/agenda estilo “Google Calendar”, pero son más complejas.
+---
 
-Instalación con Expo (súper simple):
-```bash
-npm install react-native-calendars
-```
+## 🏆 Enfoque especial: `react-native-calendars`
 
-3) ¿Qué debo tener en cuenta en Android y iOS?
-- Para mostrar un calendario dentro de tu app no necesitas tocar archivos nativos (como `AndroidManifest.xml` o `Info.plist`).
-- Estilos y tipografías: iOS a veces muestra la tipografía un poco más gruesa; puedes ajustar el tema del calendario con la prop `theme` para un look consistente.
-- Gestos: el calendario soporta deslizamiento entre meses en ambas plataformas.
-- Si más adelante decides integrar el calendario nativo del teléfono (leer/escribir eventos del sistema) o notificaciones, ahí sí habrá que configurar permisos y ajustes adicionales. En este proyecto guardamos los eventos localmente con AsyncStorage, así que no hace falta nada extra.
+### ¿Por qué esta librería?
 
-4) ¿Qué permisos necesito?
-- Para este caso (eventos guardados solo dentro de tu app): no se requieren permisos especiales.
-- Solo si quieres acceder al calendario del sistema (leer o crear eventos en el calendario de Android/iOS) necesitarías los permisos de calendario correspondientes y configurar archivos nativos. Aquí no lo hacemos.
+- Es **la solución más popular y robusta** para mostrar calendarios mensuales en React Native.
+- Permite **marcar días con puntos o colores**, seleccionar fechas, navegar por meses deslizando, y personalizar el look con temas.
+- Es **nativa**: aprovecha el rendimiento y gestos del sistema móvil, a diferencia de alternativas pensadas para la web.
+- **Fácil de instalar** y usar con Expo: no requiere configuración nativa adicional.
 
-5) Ejemplo mínimo con Expo (lo más corto y claro)
+#### Ejemplo mínimo de uso:
 
-Requisitos: Node y Expo.
-
-Crear un proyecto (si no tienes uno):
-```bash
-npx create-expo-app mi-calendario
-cd mi-calendario
-```
-
-Instalar la librería del calendario:
-```bash
-npm install react-native-calendars
-```
-
-Usar el calendario en `App.js` o `App.jsx`:
 ```jsx
-import React, { useState } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
 import { Calendar } from 'react-native-calendars';
 
-export default function App() {
-  const [selected, setSelected] = useState(null);
-
-  return (
-    <View style={styles.container}>
-      <Calendar
-        onDayPress={(day) => setSelected(day.dateString)}
-        markedDates={selected ? { [selected]: { selected: true } } : {}}
-        firstDay={1}
-      />
-      <Text style={styles.text}>
-        {selected ? `Fecha seleccionada: ${selected}` : 'Toca un día para seleccionarlo'}
-      </Text>
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: { flex: 1, paddingTop: 60, backgroundColor: '#000' },
-  text: { marginTop: 16, textAlign: 'center', color: '#fff' },
-});
+<Calendar
+  onDayPress={(day) => setSelected(day.dateString)}
+  markedDates={selected ? { [selected]: { selected: true } } : {}}
+  firstDay={1} // Lunes como primer día
+/>
 ```
 
-Ejecutar con Expo:
+Puedes **personalizar colores, textos, y hasta los puntos que aparecen bajo cada fecha**. En este proyecto, se usan puntos de colores según el tipo de evento (ver leyenda en la app).
+
+### ¿Por qué no otras librerías?
+
+- `react-calendar`: para web, NO recomendado en móvil nativo.
+- `@react-native-community/datetimepicker`: solo para seleccionar fechas puntuales, no muestra calendario mensual.
+- `react-native-big-calendar`: si necesitas vista semanal tipo agenda, pero es más compleja.
+
+#### Instalación
+
+Con Expo:
 ```bash
-npm start
+npm install react-native-calendars
 ```
 
-En la consola de Expo podrás abrir la app en iOS, Android o en la web. Con ese ejemplo ya tendrás un calendario funcional donde puedes tocar un día y verlo marcado.
+---
 
+## 📦 Dependencias importantes
+
+- **React Native 0.81.x** (compatible con Expo SDK 54)
+- **react-native-calendars**: calendario mensual, marcado de fechas
+- **@react-native-async-storage/async-storage**: guarda los eventos localmente
+- **@react-navigation/native & stack**: navegación entre pantallas
+- Otras para UI y gestos: vector-icons, safe-area, gesture-handler, etc.
+
+---
+
+## 🛠 Instalación y ejecución
+
+1. **Clona este repo**:
+   ```bash
+   git clone https://github.com/indisasson/DAI-TPInvestigacion-Sasson-Izraelewicz-Brodsky.git
+   ```
+
+2. **Instala la librería clave**:
+   ```bash
+   npm install
+   ```
+
+3. **Corre la app**:
+   ```bash
+   npx expo start
+   ```
+
+   Abre en Android, iOS o web desde la consola de Expo.
+
+---
+
+## 📱 ¿Qué permisos necesita?
+
+- **Ninguno especial**: los eventos se quedan guardados internamente en la app.
+- Si algún día quieres leer o escribir eventos en el calendario del sistema (Android/iOS), ahí sí se requieren permisos y configuración nativa (no incluido).
+
+---
+
+## 📝 ¿Cómo funciona el flujo?
+
+- El usuario ve el calendario, toca un día y puede agregar un evento.
+- Los días con eventos se marcan con puntos de colores según tipo.
+- Se puede editar o eliminar eventos tocando sobre ellos.
+- Todo se guarda localmente y se muestra con una interfaz clara y moderna.
+
+---
+
+## 🎨 Personalización
+
+- **Temas y colores**: puedes cambiar los colores del calendario y la leyenda desde un solo archivo de estilos.
+- **Tipos de evento**: cada tipo tiene su color y se muestra en la leyenda (General, Importante, Trabajo, Personal).
+
+---
+
+## 📚 Recursos y presentación
+
+- [Presentación Canva](https://www.canva.com/design/DAGza_S7Ppk/XLzqccueflc0ckKNQX6akg/edit?ui=eyJBIjp7fX0)
+- [Documentación oficial de react-native-calendars](https://github.com/wix/react-native-calendars)
+
+---
