@@ -1,5 +1,7 @@
 Calendario en React Native con Expo
 
+link a la presentacion de canva: https://www.canva.com/design/DAGza_S7Ppk/XLzqccueflc0ckKNQX6akg/edit?ui=eyJBIjp7fX0
+
 Este proyecto usa un calendario pensado para apps móviles hecho con React Native y Expo. A continuación tienes una explicación sencilla de todo lo importante, para que cualquiera pueda entenderlo y replicarlo.
 
 1) ¿Qué versión de React Native soporta esto?
